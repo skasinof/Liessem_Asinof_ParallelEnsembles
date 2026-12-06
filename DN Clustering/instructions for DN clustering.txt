@@ -1,0 +1,8 @@
+Instructions for DN clustering
+
+1. Run the “assignClusters” script. This will make a .CSV containing up to 60 x K unique clusterings, where K is the length of a vector containing numbers of requested clusters. The script contains the inputs used in Liessem, Asinof et al., which produces 40 sets of unique clusterings.
+2. Run “testStability.” This script will test the effectiveness of multiple strategies for clustering the vectors of initial cluster assignments produced for each DN in step 1. It does this by performing each clustering strategy, then repeating the clustering with 20% of inputs held out. The hold outs are compared to the initial clustering (for multiple K values) using a correctedRand index to assess clustering stability. We choose a clustering strategy and a K value that maximizes this stability metric. In the paper, heirarchical clustering with average distance was the most stable form of clustering for both inputs and outputs (Figure S7). We chose the lowest value of K that reaches 99% of the maximal value of K observed.
+3. Run “plotCustom”. This script lets you select a K value and a clustering method and then returns: 
+-a heat map depicting DN-DN similarity based on % of co-clustering across all assignments from (1), with DNs ordered by cluster identity. 
+-a heat map of synaptic output in different VNC regions for each DN, same sort order.
+-a heatmap depicting DN adjacency matrices, same sort order
