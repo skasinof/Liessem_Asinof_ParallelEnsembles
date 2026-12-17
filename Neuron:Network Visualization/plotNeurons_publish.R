@@ -8,13 +8,13 @@
 #3D plots use rgl, which might have additional system requirements. For example: this might not function on newer macOS systems due to broken opengl support in xquartz
 
 ## Options
-inputIds     <-c()            # body IDs to plot
-neuronSet    <- "takeoff_assembly"
+inputIds     <-c(18714, 15550, 24133)   #17522,  10274, 17757    #,     # body IDs to plot
+neuronSet    <- "custom"
 # "landing_dn","takeoff_dn","landing_assembly","takeoff_assembly","custom"
-groupExpand  <- TRUE         # TRUE = expand each body to all neurons sharing its group
+groupExpand  <- FALSE         # TRUE = expand each body to all neurons sharing its group
 renderMode   <- "2d"          # "2d" or "3d" #ggplot or rgl, respectively
 viewPlane    <- "ventral"     # "front","ventral","lateral","dorsal" #perspective of viewer to rendering
-customColors <- c()           # provide hex colors, positionally matched to inputIds (custom mode only)
+customColors <- c("#cf5629", "#AC41F2", "#7e1416")  #"#c63073",  "#4C2CBF", "#f05132"  #      # provide hex colors, positionally matched to inputIds (custom mode only)
 
 ## predefined neuron sets (group IDs/colors). These will be autoexpanded into all bodyids that share the group.
 landing_dnNeurons <- c(11513, 10425, 10280, 11223, 10090, 10065, 19871)
@@ -37,7 +37,7 @@ landing_assemblyColors  <- setNames(
 
 takeoff_assemblyNeurons <- c(17522, 18714, 15550, 24133, 10274, 17757)
 takeoff_assemblyColors  <- setNames(
-  c("#c53073", "#cf5629", "#4492c3", "#b2202c", "#1d3460", "#e22728"),
+  c("#c63073", "#cf5629", "#AC41F2", "#7e1416", "#4C2CBF", "#f05132"),
   takeoff_assemblyNeurons
 )
 
